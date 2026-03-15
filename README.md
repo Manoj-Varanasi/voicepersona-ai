@@ -1,72 +1,119 @@
 # VoicePersona AI
 
-**VoicePersona AI** is a voice-first AI application where users can change how an AI speaks using conversation modes and voice styles. The application synthesizes realistic audio responses using Murf AI (Falcon TTS). 
+**VoicePersona AI** is a voice-first AI web application where users can change how an AI speaks using different conversation modes and voice styles. The app generates text using **Google Gemini** and converts it into realistic speech using **Murf AI Text-to-Speech**.
 
 ## 🌟 Features
-- **Minimal, Clean UI**: Dark theme glassmorphism design for a modern demo experience.
-- **Conversation Modes System**: Over 12 distinctive speaking styles (Interview Mode, Sci-Fi Storyteller, Stand-up Comedian, etc.) that alter the AI's persona.
-- **Custom Formats**: Users can type custom prompts (e.g., "Explain like a pirate").
-- **Voice System**: Selectable voices manually, or auto-selected based on the current context (e.g., Dramatic voice for Story Mode).
-- **Mode Comparison**: A specialized feature to generate 3 responses with different personas from a single prompt and listen to them side-by-side.
-- **Suggested Modes AI**: Suggests a speaking mode automatically if the user doesn't choose one.
-- **Quick Prompts**: One-click prompt examples.
+
+* **Clean UI**: Simple glassmorphism style interface built with React.
+* **Conversation Modes**: Multiple speaking styles like Interview Mode, Teacher Mode, Sci-Fi Storyteller, Stand-up Comedian, etc.
+* **Custom Format Input**: Users can type their own speaking style (example: “Explain like a pirate”).
+* **Voice Selection**: Choose different voice types or let the system automatically choose based on the mode.
+* **Mode Comparison**: Generate responses in different personas from the same prompt and compare them.
+* **Suggested Mode**: If the user does not choose a mode, the system suggests one automatically.
+* **Quick Prompts**: Pre-built example prompts for faster testing.
 
 ## 🏗 Architecture
-The application is split into a **React (Vite) Frontend** and a **Node.js (Express) Backend**.
+
+The project uses a **React (Vite) frontend** and a **Node.js (Express) backend**.
 
 ```text
-User Request → [Frontend (React)] 
-                  ↓
-                (REST API)
-                  ↓
-             [Backend (Node.js)]
-                  ↓ 
-       `promptBuilder` configures persona & settings
-                  ↓
-[Mock AI Service] → returns generated persona text
-                  ↓
-[Mock Murf TTS] → returns synthesized audio (base64)
-                  ↓
-              (Response)
-                  ↓
-User Listens ← [Frontend Player]
+User Input → Frontend (React UI)
+                ↓
+            REST API
+                ↓
+        Backend (Node.js + Express)
+                ↓
+      promptBuilder creates persona prompt
+                ↓
+       Google Gemini generates AI text
+                ↓
+     Murf AI converts text → speech (MP3)
+                ↓
+           Response returned
+                ↓
+      Frontend Audio Player plays voice
 ```
 
-## 🎙 Murf AI & AI Generation Integration
-This project is currently configured with **Mock Services** for demonstration purposes.
-- **AI Text (`aiService.js`)**: Normally configured to hit OpenAI or Gemini via HTTP REST. It currently uses simulated delays and returns persona-specific mock data depending on keywords.
-- **Murf Integration (`murfService.js`)**: Normally configured to hit the Murf Falcon Text-to-Speech API (`https://api.murf.ai/v1/speech/generate`) to convert text to MP3. It currently returns a silent base64 WAV payload for seamless demonstration and testing without API costs.
+## 🤖 AI & Voice Integration
+
+* **AI Generation (`aiService.js`)**
+  Uses the **Google Gemini API** to generate responses based on the selected persona and user prompt.
+
+* **Voice Generation (`murfService.js`)**
+  Uses the **Murf AI Text-to-Speech API** to convert the generated text into spoken audio.
+
+This allows the application to act like a **voice-based AI assistant with different personalities**.
 
 ## 🚀 Installation
 
-Ensure you have [Node.js](https://nodejs.org/) installed.
+Make sure you have **Node.js** installed.
 
-1. **Clone & Setup the Backend**
-   ```bash
-   cd backend
-   npm install
-   ```
+1. **Setup Backend**
 
-2. **Setup the Frontend**
-   ```bash
-   cd frontend
-   npm install
-   ```
-
-## 🛠 How to run locally
-
-To test the application, run both the backend and frontend in separate terminals.
-
-**Terminal 1 (Backend)**:
 ```bash
 cd backend
-npm run start # (or) node server.js
-# Runs on http://localhost:3001
+npm install
 ```
 
-**Terminal 2 (Frontend)**:
+2. **Setup Frontend**
+
+```bash
+cd frontend
+npm install
+```
+
+## 🔑 Environment Variables
+
+Create a `.env` file inside the **backend** folder.
+
+Example:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+MURF_API_KEY=your_murf_api_key
+```
+
+## 🛠 Running the Project
+
+Run the backend and frontend in two separate terminals.
+
+**Terminal 1 (Backend)**
+
+```bash
+cd backend
+node server.js
+```
+
+Backend runs on:
+
+```text
+http://localhost:3001
+```
+
+**Terminal 2 (Frontend)**
+
 ```bash
 cd frontend
 npm run dev
-# Runs on http://localhost:5173
 ```
+
+Frontend runs on:
+
+```text
+http://localhost:5173
+```
+
+Open the frontend in the browser and start testing different voice personas.
+
+## 📚 Tech Stack
+
+* React (Vite)
+* Node.js
+* Express
+* Google Gemini API
+* Murf AI Text-to-Speech
+
+## 🎯 Goal of the Project
+
+This project was built as a **learning project to explore AI APIs and voice applications**.
+The idea was to experiment with different AI speaking personas and combine text generation with realistic voice output.
